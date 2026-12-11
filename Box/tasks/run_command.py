@@ -70,9 +70,10 @@ def execute(target:str, args):
 	domain = get_domain(target)
 	lines, execute_command = run_command(target, command)
 	args = shlex.split(command)
-	command_name = os.path.basename(args[0])
 	if "proxychains" in args:
 		args.remove("proxychains")
+	command_name = os.path.basename(args[0])
+	
 	if not log:
 		output = f'{command_name}_{domain}_{now.strftime("%Y_%m_%d")}.log'
 	else:
