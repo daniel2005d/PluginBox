@@ -58,7 +58,14 @@ def run_command(url, command:str) -> List[str]|str:
 	process.wait()
 	return lines, execute_command
 
-def execute(target:str, command:str, save_log:bool):
+def execute(target:str, args):
+
+	command = args.command
+	show_output = args.no_show_output
+	save_log = args.no_log==False
+	log = args.log
+	output = None
+	
 	now = datetime.now()
 	domain = get_domain(target)
 	lines, execute_command = run_command(target, command)
@@ -66,7 +73,10 @@ def execute(target:str, command:str, save_log:bool):
 	command_name = os.path.basename(args[0])
 	if "proxychains" in args:
 		args.remove("proxychains")
-	output = f'{command_name}_{domain}_{now.strftime("%Y_%m_%d")}.log'
+	if not log:
+		output = f'{command_name}_{domain}_{now.strftime("%Y_%m_%d")}.log'
+	else:
+		output = f'{log.replace("%host%",domain+"_" + now.strftime("%Y_%m_%d"))}'
 
 	if save_log:
 		stream_output = open(output,'w')
@@ -79,11 +89,7 @@ def execute(target:str, command:str, save_log:bool):
 def main(args):
 
 	file_name = args.filename
-	command = args.command
 	prefix = args.prefix
-	show_output = args.no_show_output
-	save_log = args.no_log
-
 	hosts = []
 
 	if os.path.isfile(file_name):
@@ -100,7 +106,7 @@ def main(args):
 		else:
 			url = host.strip()
 
-		execute(url, command, save_log==False)
+		execute(url, args)
 		print('\r\n')
 
 
@@ -108,11 +114,10 @@ def run(args):
 	parser = argparse.ArgumentParser()
 	parser.add_argument('-f','--filename', required=True)
 	parser.add_argument('-c','--command', required=True, help='Adicionar host para que sea reemplazado host leido del archivo')
-	#parser.add_arguments('-a','--arguments')
 	parser.add_argument('-p','--prefix')
 	parser.add_argument('--no-show-output', action='store_false')
 	parser.add_argument('--no-log', action='store_true', help='Especifica que no desea almacenar la salida')
-	#parser.add_argument('-a','--argument', help='En el comando adicionar %host% para que sea reemplazado host leido del archivo')
+	parser.add_argument('-l','--log', help="Define el nombre del log. Si requiere con el nombre del host se debe adicionar en cualquier lado host")
 
 	parse_args = parser.parse_args(args)
 
