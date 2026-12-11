@@ -29,7 +29,7 @@ def highligth_host(line, host):
   patron = re.compile(re.escape(host), re.IGNORECASE)
   return patron.sub(lambda m: f"{Style.bold}{Fore.yellow}{m.group(0)}{Style.reset}", line.strip())
 
-def run(url, command:str) -> List[str]|str:
+def run_command(url, command:str) -> List[str]|str:
 	domain = get_domain(url)
 	execute_command = command.replace("%host%", url)
 	args = shlex.split(execute_command)
@@ -58,20 +58,21 @@ def run(url, command:str) -> List[str]|str:
 	process.wait()
 	return lines, execute_command
 
-def execute(target:str, command:str):
+def execute(target:str, command:str, save_log:bool):
 	now = datetime.now()
 	domain = get_domain(target)
-	lines, execute_command = run(target, command)
+	lines, execute_command = run_command(target, command)
 	args = shlex.split(command)
 	command_name = os.path.basename(args[0])
 	if "proxychains" in args:
 		args.remove("proxychains")
 	output = f'{command_name}_{domain}_{now.strftime("%Y_%m_%d")}.log'
 
-	stream_output = open(output,'w')
-	stream_output.write(f'{execute_command}\r\n')
-	stream_output.write(f'{"\n".join(lines)}')
-	stream_output.close()
+	if save_log:
+		stream_output = open(output,'w')
+		stream_output.write(f'{execute_command}\r\n')
+		stream_output.write(f'{"\n".join(lines)}')
+		stream_output.close()
 
 
 
@@ -81,17 +82,26 @@ def main(args):
 	command = args.command
 	prefix = args.prefix
 	show_output = args.no_show_output
+	save_log = args.no_log
 
-	with open(file_name, 'r') as fb:
-		for host in fb.readlines():
-			url = None
-			if prefix:
-				url = f'{prefix}{host.strip()}'
-			else:
-				url = host.strip()
+	hosts = []
 
-			execute(url, command)
-			print('\r\n')
+	if os.path.isfile(file_name):
+		with open(file_name, 'r') as fb:
+			hosts = fb.readlines()
+	else:
+		hosts.append(file_name)
+
+	
+	for host in hosts:
+		url = None
+		if prefix:
+			url = f'{prefix}{host.strip()}'
+		else:
+			url = host.strip()
+
+		execute(url, command, save_log==False)
+		print('\r\n')
 
 
 def run(args):
@@ -101,9 +111,10 @@ def run(args):
 	#parser.add_arguments('-a','--arguments')
 	parser.add_argument('-p','--prefix')
 	parser.add_argument('--no-show-output', action='store_false')
+	parser.add_argument('--no-log', action='store_true', help='Especifica que no desea almacenar la salida')
 	#parser.add_argument('-a','--argument', help='En el comando adicionar %host% para que sea reemplazado host leido del archivo')
 
-	args = parser.parse_args()
+	parse_args = parser.parse_args(args)
 
-	main(args)
+	main(parse_args)
 

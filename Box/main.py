@@ -1,9 +1,10 @@
 import os
 import sys
 import importlib
+from pathlib import Path
 
-
-TASKS_DIR = "Box/tasks"
+BASE_DIR = Path(__file__).resolve().parent
+TASKS_DIR = BASE_DIR / "tasks"
 
 def list_tasks():
     """Lists all available Python scripts in the tasks directory."""

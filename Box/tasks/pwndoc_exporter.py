@@ -2,7 +2,7 @@ from uuid import uuid4
 import requests
 import json
 import argparse
-from pwndoc import PwnDoc
+from Box.pwndoc import PwnDoc
 from Box.utils.logger import Logger
 
 log = Logger("pwdoc_exporter")

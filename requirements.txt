@@ -7,4 +7,5 @@ PyExifTool
 playwright
 beautifulsoup4
 pillow
-sqlite3
+pysqlite3-binary
+colored
