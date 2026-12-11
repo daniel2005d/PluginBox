@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "PuginBox"
+version = "0.1.0"
+description = "Compilado de scripts con diferentes funcionalidades"
+readme = "README.md"
+requires-python = ">=3.8"
+
+# Si quieres leer automáticamente tu requirements.txt actual:
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+# Aquí defines el comando global que se agregará al PATH
+[project.scripts]
+boxplugin = "Box.main:main"

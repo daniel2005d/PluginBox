@@ -8,8 +8,8 @@ import os
 from uuid import uuid4
 import argparse
 from time import sleep
-from utils.logger import Logger
-from snapshot.data import DBData
+from Box.utils.logger import Logger
+from Box.snapshot.data import DBData
 # from redops.utils.colors import Color
 # from redops.utils.folder import Folder
 # from data import DBData

@@ -2,7 +2,7 @@ import argparse
 import os
 import sys
 import sqlite3
-from utils.logger import Logger
+from Box.utils.logger import Logger
 from uuid import uuid4
 
 

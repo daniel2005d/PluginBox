@@ -2,7 +2,7 @@ import requests
 import json
 import os
 from dotenv import load_dotenv
-from utils.logger import Logger
+from Box.utils.logger import Logger
 
 
 class PwnDoc:

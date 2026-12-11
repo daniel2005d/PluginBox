@@ -3,7 +3,7 @@ import sys
 import importlib
 
 
-TASKS_DIR = "tasks"
+TASKS_DIR = "Box/tasks"
 
 def list_tasks():
     """Lists all available Python scripts in the tasks directory."""
@@ -36,7 +36,7 @@ def main():
 
     try:
         # Dynamically import the selected module
-        module = importlib.import_module(f"{TASKS_DIR}.{target_task}")
+        module = importlib.import_module(f"Box.tasks.{target_task}")
         
         # Every script must implement a standard run(args) function
         if hasattr(module, "run"):

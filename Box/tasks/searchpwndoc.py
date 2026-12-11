@@ -4,7 +4,7 @@ import sys
 from os import path
 import argparse
 from pwndoc import PwnDoc
-from utils.logger import Logger
+from Box.utils.logger import Logger
 
 log = Logger("searchpwndoc")
 

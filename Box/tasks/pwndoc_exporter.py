@@ -3,7 +3,7 @@ import requests
 import json
 import argparse
 from pwndoc import PwnDoc
-from utils.logger import Logger
+from Box.utils.logger import Logger
 
 log = Logger("pwdoc_exporter")
 
